@@ -2,355 +2,770 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Fadil</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fadil | Professional CV</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<script>
+    document.documentElement.classList.add("js");
+</script>
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #e9edf2;
-            color: #263445;
-            line-height: 1.6;
-            padding: 35px 15px;
-        }
+<style>
+/* ==============================
+   GLOBAL
+================================ */
+:root {
+    --navy: #101d32;
+    --navy-light: #182b46;
+    --cyan: #55d6d2;
+    --cyan-dark: #20a6aa;
+    --white: #ffffff;
+    --text: #253449;
+    --muted: #738096;
+    --line: #e5ebf1;
+    --bg: #f5f7fa;
+}
 
-        .cv-container {
-            max-width: 950px;
-            margin: auto;
-            background: #ffffff;
-            display: grid;
-            grid-template-columns: 310px 1fr;
-            min-height: 1100px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
-            border-radius: 8px;
-            overflow: hidden;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /* SIDEBAR */
-        .sidebar {
-            background: #172b4d;
-            color: white;
-            padding: 40px 28px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .profile {
-            text-align: center;
-            margin-bottom: 35px;
-        }
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #e9eef4;
+    color: var(--text);
+    padding: 45px 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
 
-        .profile img {
-            width: 155px;
-            height: 155px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 5px solid #ffffff;
-            margin-bottom: 18px;
-        }
+/* ==============================
+   BACKGROUND DECORATION
+================================ */
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: rgba(85,214,210,.10);
+    filter: blur(100px);
+    border-radius: 50%;
+    top: -150px;
+    right: -100px;
+    pointer-events: none;
+}
 
-        .profile h1 {
-            font-size: 27px;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
+.cv-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 1120px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 325px 1fr;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 25px 70px rgba(16,29,50,.13);
+    position: relative;
+}
 
-        .profile p {
-            color: #c7d5e8;
-            font-size: 14px;
-        }
+/* ==============================
+   ANIMATION
+================================ */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .85s cubic-bezier(.2,.7,.2,1),
+        transform .85s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--delay, 0s);
+}
 
-        .sidebar-section {
-            margin-bottom: 30px;
-        }
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        .sidebar-section h2 {
-            font-size: 16px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            border-bottom: 2px solid #5ca5e8;
-            padding-bottom: 9px;
-            margin-bottom: 15px;
-        }
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
 
-        .contact-item {
-            font-size: 13px;
-            margin-bottom: 13px;
-            overflow-wrap: anywhere;
-            color: #e1eaf5;
-        }
+@keyframes rotateRing {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
 
-        .contact-item strong {
-            display: block;
-            color: #ffffff;
-            margin-bottom: 2px;
-        }
+@keyframes pulse {
+    0%, 100% {
+        opacity: .35;
+        transform: scale(.9);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
 
-        .soft-skills {
-            list-style: none;
-        }
+@keyframes slideLine {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
 
-        .soft-skills li {
-            font-size: 14px;
-            margin-bottom: 10px;
-            padding-left: 17px;
-            position: relative;
-            color: #e1eaf5;
-        }
+/* ==============================
+   SIDEBAR
+================================ */
+.sidebar {
+    background:
+        radial-gradient(circle at 10% 15%,
+        rgba(85,214,210,.13), transparent 30%),
+        linear-gradient(155deg, #101d32, #152b47 70%, #10243c);
 
-        .soft-skills li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #5ca5e8;
-            font-size: 18px;
-        }
+    color: white;
+    padding: 48px 30px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
 
-        /* MAIN CONTENT */
-        .main-content {
-            padding: 45px 40px;
-        }
+/* Subtle circuit pattern */
+.sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(85,214,210,.17) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    opacity: .28;
+    z-index: -1;
+    pointer-events: none;
+}
 
-        .section {
-            margin-bottom: 35px;
-        }
+.sidebar::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(85,214,210,.15);
+    border-radius: 50%;
+    bottom: -110px;
+    left: -110px;
+    box-shadow:
+        0 0 0 20px rgba(85,214,210,.025),
+        0 0 0 45px rgba(85,214,210,.025);
+    z-index: -1;
+}
 
-        .section-title {
-            color: #172b4d;
-            font-size: 19px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-bottom: 2px solid #dce5ef;
-            padding-bottom: 9px;
-            margin-bottom: 18px;
-        }
+.profile {
+    text-align: center;
+    margin-bottom: 43px;
+    position: relative;
+    z-index: 1;
+}
 
-        .section p {
-            font-size: 14px;
-            color: #536273;
-            text-align: justify;
-        }
+.photo-frame {
+    position: relative;
+    width: 158px;
+    height: 158px;
+    padding: 6px;
+    margin: 0 auto 23px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+}
 
-        .education-card {
-            border-left: 3px solid #397bb8;
-            padding: 3px 0 3px 18px;
-        }
+.photo-frame::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px dashed var(--cyan);
+    animation: rotateRing 18s linear infinite;
+}
 
-        .education-card h3 {
-            font-size: 16px;
-            color: #263445;
-        }
+.photo-frame::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--cyan);
+    border-radius: 50%;
+    top: 12px;
+    right: 12px;
+    box-shadow: 0 0 12px var(--cyan);
+}
 
-        .education-card .period {
-            font-size: 13px;
-            color: #397bb8;
-            font-weight: bold;
-            margin: 5px 0;
-        }
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,.9);
+    display: block;
+    background: #253a54;
+}
 
-        .education-card p {
-            font-size: 14px;
-        }
+.profile h1 {
+    font-size: 31px;
+    font-weight: 750;
+    letter-spacing: 3px;
+    color: white;
+    line-height: 1.3;
+}
 
-        .skill-group {
-            margin-bottom: 20px;
-        }
+.profile p {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 7px;
+}
 
-        .skill-group h3 {
-            font-size: 15px;
-            color: #263445;
-            margin-bottom: 10px;
-        }
+/* ==============================
+   SIDEBAR SECTIONS
+================================ */
+.sidebar-section {
+    margin-bottom: 37px;
+    position: relative;
+    z-index: 1;
+}
 
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-        }
+.sidebar-section h2 {
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 19px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
-        .skill {
-            background: #edf3f9;
-            color: #294d70;
-            border: 1px solid #d9e5f0;
-            padding: 7px 12px;
-            border-radius: 5px;
-            font-size: 13px;
-        }
+.sidebar-section h2::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(to right, var(--cyan), transparent);
+}
 
-        .closing-text {
-            background: #f3f6fa;
-            border-left: 3px solid #397bb8;
-            padding: 15px;
-            font-size: 14px;
-            color: #536273;
-            border-radius: 3px;
-        }
+.contact-item {
+    font-size: 12.5px;
+    color: #c2cede;
+    margin-bottom: 17px;
+    overflow-wrap: anywhere;
+}
 
-        /* RESPONSIVE */
-        @media (max-width: 700px) {
-            body {
-                padding: 0;
-            }
+.contact-item strong {
+    display: block;
+    color: var(--cyan);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
 
-            .cv-container {
-                grid-template-columns: 1fr;
-                border-radius: 0;
-            }
+.contact-item a {
+    color: #e0e9f3 !important;
+    text-decoration: none;
+    transition: color .3s ease;
+}
 
-            .sidebar {
-                padding: 35px 25px;
-            }
+.contact-item a:hover {
+    color: var(--cyan) !important;
+}
 
-            .main-content {
-                padding: 35px 25px;
-            }
-        }
+.soft-skills {
+    list-style: none;
+}
 
-        /* PRINT */
-        @media print {
-            body {
-                background: white;
-                padding: 0;
-            }
+.soft-skills li {
+    position: relative;
+    padding-left: 19px;
+    margin-bottom: 12px;
+    color: #d6e0ec;
+    font-size: 13px;
+}
 
-            .cv-container {
-                max-width: 100%;
-                box-shadow: none;
-                border-radius: 0;
-            }
+.soft-skills li::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    left: 0;
+    top: 10px;
+    box-shadow: 0 0 8px rgba(85,214,210,.5);
+}
 
-            @page {
-                size: A4;
-                margin: 0;
-            }
-        }
-    </style>
+/* ==============================
+   MAIN CONTENT
+================================ */
+.main-content {
+    padding: 55px 47px;
+    position: relative;
+    background:
+        radial-gradient(circle at 100% 0%,
+        rgba(85,214,210,.055), transparent 25%),
+        #ffffff;
+}
+
+.main-content::before {
+    content: "01";
+    position: absolute;
+    top: 20px;
+    right: 33px;
+    font-size: 70px;
+    font-weight: 800;
+    color: rgba(20,48,75,.035);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.section {
+    margin-bottom: 43px;
+    position: relative;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.section-title::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 23px;
+    background: var(--cyan-dark);
+    border-radius: 5px;
+}
+
+.section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+}
+
+.section p {
+    color: #59677a;
+    font-size: 14px;
+    line-height: 1.95;
+    text-align: justify;
+}
+
+/* ==============================
+   EDUCATION
+================================ */
+.education-card {
+    border-left: 2px solid #bfe8e7;
+    padding: 3px 0 4px 22px;
+    position: relative;
+}
+
+.education-card::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan-dark);
+    box-shadow: 0 0 0 4px #e4f6f5;
+}
+
+.education-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.education-card .period {
+    display: inline-block;
+    color: var(--cyan-dark);
+    font-size: 12px;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+.education-card p {
+    font-size: 13px;
+}
+
+/* ==============================
+   SKILLS
+================================ */
+.skill-group {
+    margin-bottom: 22px;
+}
+
+.skill-group h3 {
+    color: #506176;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin-bottom: 13px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    background: #f1f6f8;
+    border: 1px solid #e0eaed;
+    color: #31566b;
+    font-size: 12px;
+    padding: 8px 13px;
+    border-radius: 5px;
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    cursor: default;
+}
+
+.skill:hover {
+    transform: translateY(-4px);
+    background: #e1f8f6;
+    border-color: var(--cyan);
+    box-shadow: 0 6px 17px rgba(32,166,170,.12);
+}
+
+/* ==============================
+   CAREER OBJECTIVE
+================================ */
+.closing-text {
+    background: linear-gradient(120deg, #f1f8f9, #f8fafc);
+    border: 1px solid #e6eff1;
+    border-left: 3px solid var(--cyan-dark);
+    border-radius: 5px;
+    padding: 18px 20px;
+    color: #59677a;
+    font-size: 13px;
+    line-height: 1.9;
+    position: relative;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+@media (max-width: 750px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .cv-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        border-radius: 9px;
+    }
+
+    .sidebar {
+        padding: 40px 28px;
+    }
+
+    .main-content {
+        padding: 40px 28px;
+    }
+
+    .main-content::before {
+        font-size: 50px;
+        right: 20px;
+    }
+
+    .section {
+        margin-bottom: 35px;
+    }
+}
+
+@media (max-width: 380px) {
+    .sidebar,
+    .main-content {
+        padding-left: 21px;
+        padding-right: 21px;
+    }
+
+    .profile h1 {
+        font-size: 27px;
+    }
+
+    .section-title {
+        font-size: 15px;
+    }
+}
+
+/* ==============================
+   REDUCED MOTION
+================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==============================
+   PRINT / PDF
+================================ */
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    html,
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+
+    body::before {
+        display: none;
+    }
+
+    .cv-container {
+        width: 100%;
+        max-width: none;
+        min-height: 297mm;
+        border-radius: 0;
+        box-shadow: none;
+        grid-template-columns: 31% 69%;
+    }
+
+    .sidebar {
+        padding: 35px 23px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .main-content {
+        padding: 39px 30px;
+    }
+
+    .js .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .photo-frame::before {
+        animation: none;
+    }
+
+    .skill {
+        break-inside: avoid;
+    }
+
+    .section {
+        break-inside: avoid;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="cv-container">
+<div class="cv-container">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-            <div class="profile">
+        <div class="profile reveal">
 
-                <!-- GANTI FOTO DENGAN FILE foto-profil.jpg -->
+            <div class="photo-frame">
+                <!-- GANTI FOTO PROFIL DI SINI -->
                 <img src="Fadhil.jpeg" alt="Foto Profil Fadil">
-
-                <h1>FADIL</h1>
-                <p>Pelajar SMK</p>
-
             </div>
 
-            <div class="sidebar-section">
-                <h2>Kontak</h2>
+            <h1>FADHILATUL SUFYAN</h1>
+            <p>Pelajar SMK</p>
 
-                <div class="contact-item">
-                    <strong>Email</strong>
-                    <a href="mailto:dilganteng0804@gmail.com"
-                       style="color: #e1eaf5; text-decoration: none;">
-                        dilganteng0804@gmail.com
-                    </a>
-                </div>
+        </div>
 
-                <div class="contact-item">
-                    <strong>Nomor Telepon</strong>
-                    <a href="tel:+6285814240629"
-                       style="color: #e1eaf5; text-decoration: none;">
-                        +62 858-1424-0629
-                    </a>
-                </div>
+        <div class="sidebar-section reveal" style="--delay:.1s">
+            <h2>Kontak</h2>
+
+            <div class="contact-item">
+                <strong>Email</strong>
+                <a href="mailto:dilganteng0804@gmail.com">
+                    dilganteng0804@gmail.com
+                </a>
             </div>
 
-            <div class="sidebar-section">
-                <h2>Soft Skills</h2>
-
-                <ul class="soft-skills">
-                    <li>Komunikasi</li>
-                    <li>Kerja Sama Tim</li>
-                    <li>Problem Solving</li>
-                    <li>Disiplin dan Tanggung Jawab</li>
-                    <li>Teliti</li>
-                    <li>Adaptif dan Cepat Belajar</li>
-                </ul>
+            <div class="contact-item">
+                <strong>Nomor Telepon</strong>
+                <a href="tel:+6285814240689">
+                    +62 858-1424-0689
+                </a>
             </div>
+        </div>
 
-        </aside>
+        <div class="sidebar-section reveal" style="--delay:.2s">
+            <h2>Soft Skills</h2>
+
+            <ul class="soft-skills">
+                <li>Komunikasi</li>
+                <li>Kerja Sama Tim</li>
+                <li>Problem Solving</li>
+                <li>Disiplin dan Tanggung Jawab</li>
+                <li>Teliti</li>
+                <li>Adaptif dan Cepat Belajar</li>
+            </ul>
+        </div>
+
+    </aside>
 
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-            <section class="section">
-                <h2 class="section-title">Profil Pribadi</h2>
+        <section class="section reveal">
+            <h2 class="section-title">Profil Pribadi</h2>
 
+            <p>
+                Saya merupakan pelajar SMK yang memiliki ketertarikan
+                pada bidang teknologi informasi, khususnya jaringan
+                komputer dan perangkat keras. Memiliki pengetahuan
+                dasar mengenai konfigurasi jaringan, MikroTik, Linux,
+                serta instalasi jaringan. Saya memiliki semangat
+                belajar yang tinggi dan siap mengembangkan kemampuan
+                melalui pengalaman serta tantangan baru.
+            </p>
+        </section>
+
+
+        <section class="section reveal" style="--delay:.1s">
+            <h2 class="section-title">Pendidikan</h2>
+
+            <div class="education-card">
+                <h3>SMK BM3</h3>
+                <div class="period">2025 – Sekarang</div>
                 <p>
-                    Saya merupakan pelajar SMK yang memiliki ketertarikan
-                    pada bidang teknologi informasi, khususnya jaringan
-                    komputer dan perangkat keras. Memiliki pengetahuan
-                    dasar mengenai konfigurasi jaringan, MikroTik, Linux,
-                    serta instalasi jaringan. Saya memiliki semangat
-                    belajar yang tinggi dan siap mengembangkan kemampuan
-                    melalui pengalaman serta tantangan baru.
+                    Pendidikan Sekolah Menengah Kejuruan.
                 </p>
-            </section>
+            </div>
+        </section>
 
 
-            <section class="section">
-                <h2 class="section-title">Pendidikan</h2>
+        <section class="section reveal" style="--delay:.15s">
+            <h2 class="section-title">Keahlian</h2>
 
-                <div class="education-card">
-                    <h3>SMK BM3</h3>
-                    <div class="period">2025 – Sekarang</div>
-                    <p>
-                        Pendidikan Sekolah Menengah Kejuruan.
-                    </p>
+            <div class="skill-group">
+                <h3>Hard Skills</h3>
+
+                <div class="skill-list">
+                    <span class="skill">Konfigurasi MikroTik</span>
+                    <span class="skill">Hardware Komputer</span>
+                    <span class="skill">HTML</span>
+                    <span class="skill">Linux</span>
+                    <span class="skill">Routing</span>
+                    <span class="skill">Jaringan WiFi</span>
+                    <span class="skill">Dasar Jaringan Komputer</span>
+                    <span class="skill">Instalasi Jaringan</span>
                 </div>
-            </section>
+            </div>
+        </section>
 
 
-            <section class="section">
-                <h2 class="section-title">Keahlian</h2>
+        <section class="section reveal" style="--delay:.2s">
+            <h2 class="section-title">Tujuan Karier</h2>
 
-                <div class="skill-group">
-                    <h3>Hard Skills</h3>
+            <div class="closing-text">
+                Berkeinginan untuk terus mengembangkan pengetahuan
+                dan keterampilan di bidang teknologi informasi,
+                terutama jaringan komputer dan infrastruktur
+                jaringan, serta memperoleh pengalaman kerja
+                profesional.
+            </div>
+        </section>
 
-                    <div class="skill-list">
-                        <span class="skill">Konfigurasi MikroTik</span>
-                        <span class="skill">Hardware Komputer</span>
-                        <span class="skill">HTML</span>
-                        <span class="skill">Linux</span>
-                        <span class="skill">Routing</span>
-                        <span class="skill">Jaringan WiFi</span>
-                        <span class="skill">Dasar Jaringan Komputer</span>
-                        <span class="skill">Instalasi Jaringan</span>
-                    </div>
-                </div>
-            </section>
+    </main>
+
+</div>
 
 
-            <section class="section">
-                <h2 class="section-title">Tujuan Karier</h2>
+<!-- SCROLL REVEAL ANIMATION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
 
-                <div class="closing-text">
-                    Berkeinginan untuk terus mengembangkan pengetahuan
-                    dan keterampilan di bidang teknologi informasi,
-                    terutama jaringan komputer dan infrastruktur
-                    jaringan, serta memperoleh pengalaman kerja
-                    profesional.
-                </div>
-            </section>
+    const elements = document.querySelectorAll(".reveal");
 
-        </main>
+    // Fallback jika browser tidak mendukung IntersectionObserver
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(function (element) {
+            element.classList.add("is-visible");
+        });
+        return;
+    }
 
-    </div>
+    const observer = new IntersectionObserver(
+        function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+
+                    // Animasi cukup dijalankan sekali
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    elements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+});
+</script>
 
 </body>
 </html>
