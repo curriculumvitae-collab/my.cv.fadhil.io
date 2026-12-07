@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Fadil</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e9edf2;
+            color: #263445;
+            line-height: 1.6;
+            padding: 35px 15px;
+        }
+
+        .cv-container {
+            max-width: 950px;
+            margin: auto;
+            background: #ffffff;
+            display: grid;
+            grid-template-columns: 310px 1fr;
+            min-height: 1100px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            background: #172b4d;
+            color: white;
+            padding: 40px 28px;
+        }
+
+        .profile {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .profile img {
+            width: 155px;
+            height: 155px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+            margin-bottom: 18px;
+        }
+
+        .profile h1 {
+            font-size: 27px;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .profile p {
+            color: #c7d5e8;
+            font-size: 14px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid #5ca5e8;
+            padding-bottom: 9px;
+            margin-bottom: 15px;
+        }
+
+        .contact-item {
+            font-size: 13px;
+            margin-bottom: 13px;
+            overflow-wrap: anywhere;
+            color: #e1eaf5;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .soft-skills {
+            list-style: none;
+        }
+
+        .soft-skills li {
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding-left: 17px;
+            position: relative;
+            color: #e1eaf5;
+        }
+
+        .soft-skills li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #5ca5e8;
+            font-size: 18px;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding: 45px 40px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            color: #172b4d;
+            font-size: 19px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #dce5ef;
+            padding-bottom: 9px;
+            margin-bottom: 18px;
+        }
+
+        .section p {
+            font-size: 14px;
+            color: #536273;
+            text-align: justify;
+        }
+
+        .education-card {
+            border-left: 3px solid #397bb8;
+            padding: 3px 0 3px 18px;
+        }
+
+        .education-card h3 {
+            font-size: 16px;
+            color: #263445;
+        }
+
+        .education-card .period {
+            font-size: 13px;
+            color: #397bb8;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .education-card p {
+            font-size: 14px;
+        }
+
+        .skill-group {
+            margin-bottom: 20px;
+        }
+
+        .skill-group h3 {
+            font-size: 15px;
+            color: #263445;
+            margin-bottom: 10px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill {
+            background: #edf3f9;
+            color: #294d70;
+            border: 1px solid #d9e5f0;
+            padding: 7px 12px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .closing-text {
+            background: #f3f6fa;
+            border-left: 3px solid #397bb8;
+            padding: 15px;
+            font-size: 14px;
+            color: #536273;
+            border-radius: 3px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            body {
+                padding: 0;
+            }
+
+            .cv-container {
+                grid-template-columns: 1fr;
+                border-radius: 0;
+            }
+
+            .sidebar {
+                padding: 35px 25px;
+            }
+
+            .main-content {
+                padding: 35px 25px;
+            }
+        }
+
+        /* PRINT */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .cv-container {
+                max-width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cv-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="profile">
+
+                <!-- GANTI FOTO DENGAN FILE foto-profil.jpg -->
+                <img src="Fadhil.jpeg" alt="Foto Profil Fadil">
+
+                <h1>FADIL</h1>
+                <p>Pelajar SMK</p>
+
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Kontak</h2>
+
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    <a href="mailto:dilganteng0804@gmail.com"
+                       style="color: #e1eaf5; text-decoration: none;">
+                        dilganteng0804@gmail.com
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <strong>Nomor Telepon</strong>
+                    <a href="tel:+6285814240629"
+                       style="color: #e1eaf5; text-decoration: none;">
+                        +62 858-1424-0629
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Soft Skills</h2>
+
+                <ul class="soft-skills">
+                    <li>Komunikasi</li>
+                    <li>Kerja Sama Tim</li>
+                    <li>Problem Solving</li>
+                    <li>Disiplin dan Tanggung Jawab</li>
+                    <li>Teliti</li>
+                    <li>Adaptif dan Cepat Belajar</li>
+                </ul>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <section class="section">
+                <h2 class="section-title">Profil Pribadi</h2>
+
+                <p>
+                    Saya merupakan pelajar SMK yang memiliki ketertarikan
+                    pada bidang teknologi informasi, khususnya jaringan
+                    komputer dan perangkat keras. Memiliki pengetahuan
+                    dasar mengenai konfigurasi jaringan, MikroTik, Linux,
+                    serta instalasi jaringan. Saya memiliki semangat
+                    belajar yang tinggi dan siap mengembangkan kemampuan
+                    melalui pengalaman serta tantangan baru.
+                </p>
+            </section>
+
+
+            <section class="section">
+                <h2 class="section-title">Pendidikan</h2>
+
+                <div class="education-card">
+                    <h3>SMK BM3</h3>
+                    <div class="period">2025 – Sekarang</div>
+                    <p>
+                        Pendidikan Sekolah Menengah Kejuruan.
+                    </p>
+                </div>
+            </section>
+
+
+            <section class="section">
+                <h2 class="section-title">Keahlian</h2>
+
+                <div class="skill-group">
+                    <h3>Hard Skills</h3>
+
+                    <div class="skill-list">
+                        <span class="skill">Konfigurasi MikroTik</span>
+                        <span class="skill">Hardware Komputer</span>
+                        <span class="skill">HTML</span>
+                        <span class="skill">Linux</span>
+                        <span class="skill">Routing</span>
+                        <span class="skill">Jaringan WiFi</span>
+                        <span class="skill">Dasar Jaringan Komputer</span>
+                        <span class="skill">Instalasi Jaringan</span>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="section">
+                <h2 class="section-title">Tujuan Karier</h2>
+
+                <div class="closing-text">
+                    Berkeinginan untuk terus mengembangkan pengetahuan
+                    dan keterampilan di bidang teknologi informasi,
+                    terutama jaringan komputer dan infrastruktur
+                    jaringan, serta memperoleh pengalaman kerja
+                    profesional.
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
