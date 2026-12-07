@@ -13,19 +13,14 @@ document.documentElement.classList.add("js");
 </script>
 
 <style>
-/* ===============================
-   1. GLOBAL & VARIABLES
-================================ */
 :root {
     --bg: #08111e;
     --bg-card: #101e30;
-    --bg-light: #15263c;
     --primary: #62d8d0;
     --primary-dark: #24aaa6;
     --white: #f4f8fc;
     --muted: #91a3b8;
     --border: rgba(255,255,255,.09);
-    --font: "Segoe UI", Arial, sans-serif;
 }
 
 * {
@@ -40,7 +35,7 @@ html {
 }
 
 body {
-    font-family: var(--font);
+    font-family: "Segoe UI", Arial, sans-serif;
     background: var(--bg);
     color: var(--white);
     overflow-x: hidden;
@@ -48,8 +43,8 @@ body {
 }
 
 a {
-    text-decoration: none;
     color: inherit;
+    text-decoration: none;
 }
 
 .container {
@@ -63,20 +58,17 @@ a {
     color: var(--bg);
 }
 
-/* ===============================
-   2. BACKGROUND EFFECT
-================================ */
+/* BACKGROUND */
+
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: -2;
-
     background-image:
         linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
         linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-
     background-size: 48px 48px;
     mask-image: linear-gradient(to bottom, black, transparent 90%);
 }
@@ -85,7 +77,7 @@ body::before {
     position: fixed;
     width: 420px;
     height: 420px;
-    background: rgba(31, 182, 175, .10);
+    background: rgba(31,182,175,.10);
     filter: blur(120px);
     border-radius: 50%;
     z-index: -1;
@@ -100,12 +92,11 @@ body::before {
 .glow-two {
     right: -200px;
     top: 60%;
-    background: rgba(32, 100, 180, .09);
+    background: rgba(32,100,180,.09);
 }
 
-/* ===============================
-   3. SCROLL PROGRESS
-================================ */
+/* SCROLL PROGRESS */
+
 .scroll-progress {
     position: fixed;
     top: 0;
@@ -117,14 +108,13 @@ body::before {
     z-index: 1001;
 }
 
-/* ===============================
-   4. NAVIGATION
-================================ */
+/* NAVBAR */
+
 header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(8,17,30,.85);
+    background: rgba(8,17,30,.88);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border);
 }
@@ -203,9 +193,8 @@ header {
     animation: pulse 1.8s infinite;
 }
 
-/* ===============================
-   5. HERO SECTION
-================================ */
+/* HERO */
+
 .hero {
     min-height: 690px;
     display: grid;
@@ -312,9 +301,8 @@ header {
     transform: translateY(-4px);
 }
 
-/* ===============================
-   6. PROFILE CARD
-================================ */
+/* PROFILE CARD */
+
 .hero-visual {
     position: relative;
     display: flex;
@@ -355,7 +343,7 @@ header {
 .profile-card {
     position: relative;
     width: 300px;
-    background: linear-gradient(145deg, #162b42, #0c192a);
+    background: linear-gradient(145deg,#162b42,#0c192a);
     border: 1px solid rgba(98,216,208,.2);
     padding: 28px;
     border-radius: 14px;
@@ -391,19 +379,16 @@ header {
     padding: 5px;
     border: 2px solid var(--primary);
     box-shadow: 0 0 30px rgba(98,216,208,.15);
+    background: #1c354e;
+    overflow: hidden;
 }
 
-.profile-photo img {
-    height: 100%;
-    width: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-    background: var(--bg-light);
-}
+/* PLACEHOLDER FOTO */
 
 .photo-fallback {
     position: absolute;
     inset: 5px;
+    z-index: 1;
     display: grid;
     place-items: center;
     font-size: 65px;
@@ -411,6 +396,25 @@ header {
     color: var(--primary);
     border-radius: 50%;
     background: #1c354e;
+}
+
+/* FOTO FADHIL.JPEG */
+
+.profile-photo img {
+    position: absolute;
+    z-index: 2;
+    inset: 5px;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
+}
+
+/* FOTO BERHASIL DIMUAT */
+.profile-photo.has-image .photo-fallback {
+    display: none;
 }
 
 .profile-card h2 {
@@ -476,9 +480,8 @@ header {
     animation-delay: 1s;
 }
 
-/* ===============================
-   7. TECH TICKER
-================================ */
+/* TICKER */
+
 .ticker {
     overflow: hidden;
     border-top: 1px solid var(--border);
@@ -511,9 +514,8 @@ header {
     margin-right: 15px;
 }
 
-/* ===============================
-   8. SECTION GLOBAL
-================================ */
+/* SECTIONS */
+
 section.content-section {
     padding: 110px 0;
     position: relative;
@@ -529,7 +531,7 @@ section.content-section {
 }
 
 .section-heading {
-    font-size: clamp(30px, 5vw, 46px);
+    font-size: clamp(30px,5vw,46px);
     letter-spacing: -1.5px;
     line-height: 1.2;
     margin-bottom: 17px;
@@ -547,9 +549,8 @@ section.content-section {
     margin-bottom: 48px;
 }
 
-/* ===============================
-   9. ABOUT
-================================ */
+/* ABOUT */
+
 .about-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -603,17 +604,16 @@ section.content-section {
     color: var(--white);
 }
 
-/* ===============================
-   10. SKILLS
-================================ */
+/* SKILLS */
+
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 17px;
 }
 
 .skill-card {
-    background: linear-gradient(145deg, #13253a, #0d1a2b);
+    background: linear-gradient(145deg,#13253a,#0d1a2b);
     border: 1px solid var(--border);
     padding: 25px 22px;
     border-radius: 9px;
@@ -680,7 +680,6 @@ section.content-section {
     font-size: 16px;
 }
 
-/* Soft Skills */
 .soft-skills {
     display: flex;
     flex-wrap: wrap;
@@ -703,9 +702,8 @@ section.content-section {
     color: var(--primary);
 }
 
-/* ===============================
-   11. EDUCATION TIMELINE
-================================ */
+/* EDUCATION */
+
 .timeline {
     position: relative;
     max-width: 780px;
@@ -719,7 +717,7 @@ section.content-section {
     bottom: 0;
     left: 7px;
     width: 1px;
-    background: linear-gradient(var(--primary), rgba(98,216,208,.05));
+    background: linear-gradient(var(--primary),rgba(98,216,208,.05));
 }
 
 .timeline-item {
@@ -758,16 +756,14 @@ section.content-section {
     max-width: 560px;
 }
 
-/* ===============================
-   12. CAREER OBJECTIVE
-================================ */
+/* CAREER */
+
 .objective-card {
     padding: 35px;
     border: 1px solid rgba(98,216,208,.18);
     border-radius: 10px;
     background:
-        radial-gradient(circle at 100% 0%,
-        rgba(98,216,208,.12), transparent 45%),
+        radial-gradient(circle at 100% 0%,rgba(98,216,208,.12),transparent 45%),
         var(--bg-card);
     position: relative;
     overflow: hidden;
@@ -791,11 +787,10 @@ section.content-section {
     line-height: 2;
 }
 
-/* ===============================
-   13. CONTACT
-================================ */
+/* CONTACT */
+
 .contact-box {
-    background: linear-gradient(130deg, #152b41, #0d1c2c);
+    background: linear-gradient(130deg,#152b41,#0d1c2c);
     border: 1px solid rgba(98,216,208,.16);
     padding: 55px 35px;
     border-radius: 12px;
@@ -803,7 +798,7 @@ section.content-section {
 }
 
 .contact-box h2 {
-    font-size: clamp(25px, 5vw, 38px);
+    font-size: clamp(25px,5vw,38px);
     margin-bottom: 15px;
 }
 
@@ -838,9 +833,8 @@ section.content-section {
     transform: translateY(-3px);
 }
 
-/* ===============================
-   14. FOOTER
-================================ */
+/* FOOTER */
+
 footer {
     padding: 30px 0;
     text-align: center;
@@ -852,22 +846,23 @@ footer span {
     color: var(--primary);
 }
 
-/* ===============================
-   15. REVEAL ANIMATIONS
-================================ */
+/* SCROLL ANIMATION */
+
 .js .reveal {
     opacity: 0;
     transform: translateY(35px);
     transition:
         opacity .8s cubic-bezier(.2,.7,.2,1),
         transform .8s cubic-bezier(.2,.7,.2,1);
-    transition-delay: var(--delay, 0s);
+    transition-delay: var(--delay,0s);
 }
 
 .js .reveal.visible {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* KEYFRAMES */
 
 @keyframes rotate {
     to { transform: rotate(360deg); }
@@ -879,14 +874,8 @@ footer span {
 }
 
 @keyframes pulse {
-    0%,100% {
-        opacity: .4;
-        box-shadow: 0 0 0 0 rgba(98,216,208,.3);
-    }
-    50% {
-        opacity: 1;
-        box-shadow: 0 0 0 6px rgba(98,216,208,0);
-    }
+    0%,100% { opacity: .4; }
+    50% { opacity: 1; }
 }
 
 @keyframes blink {
@@ -897,10 +886,9 @@ footer span {
     to { transform: translateX(-50%); }
 }
 
-/* ===============================
-   16. RESPONSIVE
-================================ */
-@media(max-width: 900px) {
+/* RESPONSIVE */
+
+@media(max-width:900px) {
     .hero {
         grid-template-columns: 1fr 1fr;
         gap: 20px;
@@ -919,7 +907,7 @@ footer span {
     }
 }
 
-@media(max-width: 700px) {
+@media(max-width:700px) {
     .container {
         width: 88%;
     }
@@ -959,7 +947,7 @@ footer span {
     }
 
     .hero h1 {
-        font-size: clamp(68px, 15vw, 90px);
+        font-size: clamp(68px,15vw,90px);
     }
 
     .hero-description {
@@ -1002,7 +990,7 @@ footer span {
     }
 }
 
-@media(max-width: 380px) {
+@media(max-width:380px) {
     .about-details {
         grid-template-columns: 1fr;
     }
@@ -1016,10 +1004,9 @@ footer span {
     }
 }
 
-/* ===============================
-   17. ACCESSIBILITY
-================================ */
-@media(prefers-reduced-motion: reduce) {
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
     html {
         scroll-behavior: auto;
     }
@@ -1047,15 +1034,13 @@ footer span {
 
 <div class="scroll-progress" id="progress"></div>
 
+<!-- NAVBAR -->
 
-<!-- ===============================
-     NAVIGATION
-================================ -->
 <header>
     <div class="container navbar">
 
         <a href="#home" class="logo">
-            FADHILATUL SUFYAN<span>.</span>
+            FADHIL<span>.</span>
         </a>
 
         <ul class="nav-links">
@@ -1074,11 +1059,9 @@ footer span {
     </div>
 </header>
 
-
-<!-- ===============================
-     HERO
-================================ -->
 <main>
+
+<!-- HERO -->
 
 <section class="container hero" id="home">
 
@@ -1090,7 +1073,7 @@ footer span {
         </div>
 
         <h1 class="reveal" style="--delay:.1s">
-            Fadhilathul Sufyan<span>.</span>
+            Fadil<span>.</span>
         </h1>
 
         <div class="hero-role reveal" style="--delay:.2s">
@@ -1119,8 +1102,8 @@ footer span {
 
     </div>
 
+    <!-- FOTO PROFIL FADHIL -->
 
-    <!-- PROFILE VISUAL -->
     <div class="hero-visual reveal" style="--delay:.3s">
 
         <div class="orbit"></div>
@@ -1141,13 +1124,16 @@ footer span {
                 <span class="online">● ONLINE</span>
             </div>
 
-            <div class="profile-photo">
+            <div class="profile-photo" id="photoContainer">
 
-                <div class="photo-fallback">F</div>
+                <div class="photo-fallback" id="photoFallback">
+                    F
+                </div>
 
-                <!-- GANTI FOTO DI SINI -->
+                <!-- NAMA FILE FOTO HARUS FADHIL.JPEG -->
+
                 <img
-                    src="Fadhil.jpeg"
+                    src="./Fadhil.jpeg"
                     alt="Foto Profil Fadil"
                     id="profilePhoto"
                 >
@@ -1175,10 +1161,8 @@ footer span {
 
 </section>
 
+<!-- TECH TICKER -->
 
-<!-- ===============================
-     SKILL TICKER
-================================ -->
 <div class="ticker">
 
     <div class="ticker-track">
@@ -1209,10 +1193,8 @@ footer span {
 
 </div>
 
+<!-- ABOUT -->
 
-<!-- ===============================
-     ABOUT
-================================ -->
 <section class="content-section" id="about">
 
 <div class="container">
@@ -1229,7 +1211,6 @@ footer span {
         Mengenal lebih jauh tentang diri saya dan ketertarikan
         dalam dunia teknologi informasi.
     </p>
-
 
     <div class="about-grid">
 
@@ -1255,7 +1236,6 @@ footer span {
             </p>
 
         </div>
-
 
         <div class="about-details reveal" style="--delay:.15s">
 
@@ -1287,10 +1267,8 @@ footer span {
 
 </section>
 
+<!-- SKILLS -->
 
-<!-- ===============================
-     SKILLS
-================================ -->
 <section class="content-section" id="skills">
 
 <div class="container">
@@ -1307,7 +1285,6 @@ footer span {
         Beberapa bidang yang saya pelajari dan kembangkan
         dalam teknologi informasi.
     </p>
-
 
     <div class="skills-grid">
 
@@ -1327,7 +1304,6 @@ footer span {
 
         </div>
 
-
         <div class="skill-card reveal" style="--delay:.1s">
 
             <div class="skill-icon">⌨</div>
@@ -1340,7 +1316,6 @@ footer span {
             </ul>
 
         </div>
-
 
         <div class="skill-card reveal" style="--delay:.2s">
 
@@ -1355,7 +1330,6 @@ footer span {
         </div>
 
     </div>
-
 
     <div style="margin-top:55px;" class="reveal">
 
@@ -1382,10 +1356,8 @@ footer span {
 
 </section>
 
+<!-- EDUCATION -->
 
-<!-- ===============================
-     EDUCATION
-================================ -->
 <section class="content-section" id="education">
 
 <div class="container">
@@ -1402,7 +1374,6 @@ footer span {
         Perjalanan pendidikan dan pengembangan kemampuan
         dalam bidang teknologi informasi.
     </p>
-
 
     <div class="timeline">
 
@@ -1426,10 +1397,8 @@ footer span {
 
 </section>
 
+<!-- CAREER OBJECTIVE -->
 
-<!-- ===============================
-     CAREER OBJECTIVE
-================================ -->
 <section class="content-section">
 
 <div class="container">
@@ -1458,10 +1427,8 @@ footer span {
 
 </section>
 
+<!-- CONTACT -->
 
-<!-- ===============================
-     CONTACT
-================================ -->
 <section class="content-section" id="contact">
 
 <div class="container">
@@ -1505,27 +1472,35 @@ footer span {
 
 </main>
 
+<!-- FOOTER -->
 
-<!-- ===============================
-     FOOTER
-================================ -->
 <footer>
-
     <div class="container">
-
         © 2026 <span>FADIL</span> — Network & IT Portfolio.
-
     </div>
-
 </footer>
 
+<!-- JAVASCRIPT -->
 
-<!-- ===============================
-     JAVASCRIPT
-================================ -->
 <script>
 
-// 1. SCROLL REVEAL
+// 1. FOTO PROFIL
+const profilePhoto = document.getElementById("profilePhoto");
+const photoContainer = document.getElementById("photoContainer");
+const photoFallback = document.getElementById("photoFallback");
+
+profilePhoto.addEventListener("load", function() {
+    photoContainer.classList.add("has-image");
+    photoFallback.style.display = "none";
+});
+
+profilePhoto.addEventListener("error", function() {
+    this.style.display = "none";
+    photoFallback.style.display = "grid";
+    console.error("Foto Fadhil.jpeg tidak ditemukan. Periksa nama dan lokasi file.");
+});
+
+// 2. SCROLL REVEAL
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
@@ -1536,11 +1511,8 @@ if ("IntersectionObserver" in window) {
             entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
-
                     entry.target.classList.add("visible");
-
                     observer.unobserve(entry.target);
-
                 }
 
             });
@@ -1564,8 +1536,7 @@ if ("IntersectionObserver" in window) {
 
 }
 
-
-// 2. SCROLL PROGRESS
+// 3. SCROLL PROGRESS
 const progress = document.getElementById("progress");
 
 function updateProgress() {
@@ -1581,21 +1552,11 @@ function updateProgress() {
         : 0;
 
     progress.style.width = percentage + "%";
-
 }
 
 window.addEventListener("scroll", updateProgress, {
     passive: true
 });
-
-
-// 3. PROFILE PHOTO FALLBACK
-const profilePhoto = document.getElementById("profilePhoto");
-
-profilePhoto.addEventListener("error", function() {
-    this.style.display = "none";
-});
-
 
 // 4. ACTIVE NAVIGATION
 const sections = document.querySelectorAll(
@@ -1612,6 +1573,7 @@ const sectionObserver = new IntersectionObserver(
             if (entry.isIntersecting) {
 
                 navLinks.forEach(link => {
+
                     link.classList.remove("active");
 
                     if (
@@ -1636,7 +1598,6 @@ const sectionObserver = new IntersectionObserver(
 sections.forEach(section => {
     sectionObserver.observe(section);
 });
-
 
 // 5. INITIAL SCROLL CHECK
 updateProgress();
